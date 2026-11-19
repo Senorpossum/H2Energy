@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}H2 Energy — Our new innovative way to hydrate{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Top Header Matching Mockup -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('home') }}" class="logo-link" aria-label="H2 Energy Home">
+                <svg viewBox="0 0 210 105" class="brand-svg">
+                    <defs>
+                        <radialGradient id="h2Glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="#05070e" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="ringGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#1d4ed8"/>
+                            <stop offset="50%" stop-color="#93c5fd"/>
+                            <stop offset="100%" stop-color="#38bdf8"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="105" cy="52" rx="98" ry="46" fill="url(#h2Glow)"/>
+                    <ellipse cx="105" cy="48" rx="76" ry="22" transform="rotate(-14 105 48)"
+                             fill="none" stroke="url(#ringGrad)" stroke-width="3.5"/>
+                    <path d="M105 10 Q108 45 148 47 Q108 49 105 84 Q102 49 62 47 Q102 45 105 10 Z"
+                          fill="#f8fafc"/>
+                    <text x="105" y="71" text-anchor="middle" fill="#ffffff"
+                          font-family="Montserrat, sans-serif" font-weight="800"
+                          font-size="16" letter-spacing="2">H2ENERGY</text>
+                    <text x="105" y="84" text-anchor="middle" fill="#93c5fd"
+                          font-family="Montserrat, sans-serif" font-weight="500"
+                          font-size="7" letter-spacing="5">WATER</text>
+                </svg>
+            </a>
+
+            <div class="header-text-group">
+                <h1 class="site-title">H2 Energy</h1>
+                <p class="site-subtitle">Our new innovative way to hydrate</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="site-nav">
+        <div class="container nav-inner">
+            <a href="{{ url_for('home') }}"
+               class="nav-item {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+            <a href="{{ url_for('UltraPure') }}"
+               class="nav-item {% if request.endpoint == 'UltraPure' %}active{% endif %}">Ultra Pure</a>
+            <a href="{{ url_for('ArcticPure') }}"
+               class="nav-item {% if request.endpoint == 'ArcticPure' %}active{% endif %}">Arctic Pure</a>
+            <a href="{{ url_for('about') }}"
+               class="nav-item {% if request.endpoint == 'about' %}active{% endif %}">About Us</a>
+            <a href="{{ url_for('faqs') }}"
+               class="nav-item {% if request.endpoint == 'faqs' %}active{% endif %}">FAQs</a>
+        </div>
+    </nav>
+
+    <!-- Main Page Body -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>H 2 &nbsp; E n e r g y &nbsp; • &nbsp; Limited Launch Edition</span>
+            <div class="footer-nav">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('UltraPure') }}">Ultra Pure</a>
+                <a href="{{ url_for('ArcticPure') }}">Arctic Pure</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('faqs') }}">FAQs</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive subtle 3D tilt on product cans
+        document.querySelectorAll('.can-tilt').forEach(el => {
+            el.addEventListener('mousemove', e => {
+                const r = el.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                el.style.transform = `perspective(750px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.03)`;
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'perspective(750px) rotateY(0deg) rotateX(0deg) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
