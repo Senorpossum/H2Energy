@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arctic Pure</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<style>
+    body {
+        background-image: url("https://wallpaperaccess.com/full/5045121.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: white;
+    }
+
+    .box {
+        background-color: transparent;
+    }
+
+    .box p, .box li {
+        background-color: black;
+        color: white;
+        display: inline-block;
+        padding: 10px, 8px
+    }
+    .box img {
+        display: block;
+        margin: 0 auto;
+    }
+</style>
+
+    <h1>H2 Energy</h1>
+    <a href="/">Home</a> |
+    <a href="/UltraPure">Ultra Pure</a> |
+    <a href="/ArcticPure">Arctic Pure</a> |
+    <a href="/BlackIce">Black Ice</a> 
+    <a href="/about">About Us</a> |
+    <a href="/faqs">FAQs</a>
+
+    <hr>
+
+    <div class="box">
+        <h2>{{ name }} (500 mL)</h2>
+        <img src="/static/images/ArcticPure.png" width="180">
+        <p>"{{ quote }}"</p>
+        <p>Sparkling water with deep-sea electrolytes, cool arctic mint. Zero sugar.</p>
+        <p>Price: {{ price }} per can (6-pack £13.99, 12-pack £24.99)</p>
+        <p>Ingredients: Sparkling Water, Deep-Ocean Minerals, Taurine, Mint & Blueberry, Vitamins B3, B6 & B12.</p>
+    </div>
+
+</body>
+</html>

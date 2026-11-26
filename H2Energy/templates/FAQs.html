@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FAQs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>H2 Energy</h1>
+    <a href="/">Home</a> |
+    <a href="/UltraPure">Ultra Pure</a> |
+    <a href="/ArcticPure">Arctic Pure</a> |
+    <a href="/BlackIce">Black Ice</a>
+    <a href="/about">About Us</a> |
+    <a href="/faqs">FAQs</a>
+
+    <hr>
+
+    <h2>FAQs</h2>
+
+    <!-- prints every faq from python -->
+    {% for f in faqs %}
+        <div class="box">
+            <p>{{ f }}</p>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
