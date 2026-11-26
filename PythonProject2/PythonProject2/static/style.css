@@ -1,0 +1,21 @@
+/* makes the page dark blue */
+body {
+    background-color: #0b0f19;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* link colour */
+a {
+    color: lightblue;
+}
+
+/* simple box around stuff */
+.box {
+    border: 2px solid lightblue;
+    background-color: #141c30;
+    width: 60%;
+    margin: 20px auto;
+    padding: 15px;
+}
