@@ -1,115 +1,29 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arctic Pure</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
 
-{% block title %}Arctic Pure (500 mL) — H2 Energy{% endblock %}
+    <h1>H2 Energy</h1>
+    <a href="/">Home</a> |
+    <a href="/UltraPure">Ultra Pure</a> |
+    <a href="/ArcticPure">Arctic Pure</a> |
+    <a href="/about">About Us</a> |
+    <a href="/faqs">FAQs</a>
 
-{% block content %}
-<section class="flavour-page container" style="--accent: {{ flavour.accent }}; --glow: {{ flavour.glow }};">
-    <div class="breadcrumb">
-        <a href="{{ url_for('home') }}">Home</a>
-        <span>/</span>
-        <span>{{ flavour.name }}</span>
+    <hr>
+
+    <div class="box">
+        <h2>{{ name }} (500 mL)</h2>
+        <img src="images/ArcticPure.png" width="180">
+        <p>"{{ quote }}"</p>
+        <p>Sparkling water with deep-sea electrolytes, cool arctic mint, and natural caffeine. Zero sugar.</p>
+        <p>Caffeine: {{ caffeine }}</p>
+        <p>Price: {{ price }} per can (6-pack £13.99, 12-pack £24.99)</p>
+        <p>Ingredients: Sparkling Water, Deep-Ocean Minerals, Natural Caffeine, Taurine, Mint & Blueberry, Vitamins B3, B6 & B12.</p>
     </div>
 
-    <div class="product-hero">
-        <div class="product-stage">
-            <span class="launch-pill">{{ flavour.badge }}</span>
-            <div class="can-glow-wrap can-tilt" style="--can-glow: {{ flavour.glow }};">
-                <img alt="{{ flavour.name }} 500 mL"
-                     class="detail-can-photo"
-                     src="images/ArcticPure.png">
-            </div>
-            <p class="stage-quote">“{{ flavour.quote }}” <span>— {{ flavour.author }}</span></p>
-        </div>
-
-        <div class="product-details">
-            <span class="eyebrow">SUB-ZERO EDITION • {{ flavour.volume }}</span>
-            <h1 class="product-title">{{ flavour.name }}</h1>
-            <p class="product-lead">{{ flavour.tagline }}</p>
-            <p class="product-body">{{ flavour.description }}</p>
-
-            <div class="notes-group">
-                {% for note in flavour.notes %}
-                <span class="note-tag">✦ {{ note }}</span>
-                {% endfor %}
-            </div>
-
-            <div class="metrics-list">
-                {% for label, score in flavour.metrics.items() %}
-                <div class="metric-item">
-                    <div class="metric-top">
-                        <span>{{ label }}</span>
-                        <span>{{ score }}%</span>
-                    </div>
-                    <div class="metric-bar">
-                        <div class="metric-fill" style="width: {{ score }}%;"></div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-
-            <div class="order-box">
-                <div class="pack-options">
-                    <button type="button" class="pack-opt active" data-price="£2.49">Single Can (500 mL)</button>
-                    <button type="button" class="pack-opt" data-price="£13.99">6-Pack Crate</button>
-                    <button type="button" class="pack-opt" data-price="£24.99">12-Pack Launch Box</button>
-                </div>
-                <div class="order-row">
-                    <span class="price-display" id="priceDisplay">£2.49</span>
-                    <button type="button" class="btn-ice" id="orderBtn">Reserve Launch Batch</button>
-                </div>
-                <p class="order-msg" id="orderMsg"></p>
-            </div>
-        </div>
-    </div>
-
-    <div class="details-two-col">
-        <div class="glass-panel">
-            <h2>Nutritional Information <small>(Per 500 mL Can)</small></h2>
-            <table class="spec-table">
-                <tbody>
-                    {% for key, val in flavour.nutrition %}
-                    <tr>
-                        <td>{{ key }}</td>
-                        <td><strong>{{ val }}</strong></td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-
-        <div class="glass-panel">
-            <h2>Ingredients &amp; Formulation</h2>
-            <p class="ingredient-copy">{{ flavour.ingredients }}</p>
-            <div class="pill-grid">
-                <span class="info-pill">0 g Sugar</span>
-                <span class="info-pill">180 mg Natural Caffeine</span>
-                <span class="info-pill">780 mg Electrolytes</span>
-                <span class="info-pill">100% Recyclable Can</span>
-            </div>
-
-            <div class="next-flavour-callout">
-                <p>Prefer a lighter, pure glacial mineral finish?</p>
-                <a href="{{ url_for('UltraPure') }}" class="btn-outline">← Compare with Ultra Pure</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<script>
-    const opts = document.querySelectorAll('.pack-opt');
-    const priceEl = document.getElementById('priceDisplay');
-    const msgEl = document.getElementById('orderMsg');
-    opts.forEach(btn => {
-        btn.addEventListener('click', () => {
-            opts.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            priceEl.textContent = btn.dataset.price;
-            msgEl.textContent = '';
-        });
-    });
-    document.getElementById('orderBtn').addEventListener('click', () => {
-        const chosen = document.querySelector('.pack-opt.active').textContent;
-        msgEl.textContent = `✓ Reserved: ${chosen} — H2 Energy Arctic Pure.`;
-    });
-</script>
-{% endblock %}
+</body>
+</html>

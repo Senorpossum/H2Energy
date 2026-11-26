@@ -1,104 +1,36 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>H2 Energy</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
 
-{% block content %}
-<section class="hero-section container">
-    <!-- Top Left & Top Right 4-Point Sparkle Boxes -->
-    <div class="sparkle-row" aria-hidden="true">
-        <div class="sparkle-card">
-            <svg viewBox="0 0 60 60" class="sparkle-star">
-                <path d="M30 4 Q32 28 56 30 Q32 32 30 56 Q28 32 4 30 Q28 28 30 4 Z" fill="#ffffff"/>
-            </svg>
-        </div>
-        <div class="sparkle-card">
-            <svg viewBox="0 0 60 60" class="sparkle-star">
-                <path d="M30 4 Q32 28 56 30 Q32 32 30 56 Q28 32 4 30 Q28 28 30 4 Z" fill="#ffffff"/>
-            </svg>
-        </div>
+    <h1>H2 Energy</h1>
+    <p>Our new innovative way to hydrate</p>
+
+    <!-- menu links -->
+    <a href="/">Home</a> |
+    <a href="/UltraPure">Ultra Pure</a> |
+    <a href="/ArcticPure">Arctic Pure</a> |
+    <a href="/about">About Us</a> |
+    <a href="/faqs">FAQs</a>
+
+    <hr>
+
+    <h2>Limited edition new launch cans!</h2>
+
+    <div class="box">
+        <img src="/images/UltraPure.png" width="150">
+        <h3>{{ u_name }}</h3>
+        <a href="/UltraPure">Go to Ultra Pure</a>
     </div>
 
-    <!-- Centerpiece Showcase: UltraPure | Limited Edition Box | ArcticPure -->
-    <div class="showcase-grid">
-        <!-- Left Can: Ultra Pure -->
-        <div class="showcase-can-col">
-            <a href="{{ url_for('UltraPure') }}" class="can-showcase-link">
-                <div class="can-glow-wrap can-tilt" style="--can-glow: {{ ultra.glow }};">
-                    <img src="images/UltraPure.png"
-                         alt="H2 Energy Ultra Pure 500 mL Can"
-                         class="can-photo">
-                </div>
-                <span class="can-cta-pill">Explore Ultra Pure →</span>
-            </a>
-        </div>
-
-        <!-- Center Dark Navy Box -->
-        <div class="showcase-banner-col">
-            <div class="launch-banner-box">
-                <p class="launch-banner-text">
-                    <span>Limited</span>
-                    <span>edition</span>
-                    <span>new</span>
-                    <span>launch</span>
-                    <span>cans!</span>
-                </p>
-            </div>
-        </div>
-
-        <!-- Right Can: Arctic Pure -->
-        <div class="showcase-can-col">
-            <a href="{{ url_for('ArcticPure') }}" class="can-showcase-link">
-                <div class="can-glow-wrap can-tilt" style="--can-glow: {{ arctic.glow }};">
-                    <img src="images/ArcticPure.png"
-                         alt="H2 Energy Arctic Pure 500 mL Can"
-                         class="can-photo">
-                </div>
-                <span class="can-cta-pill">Explore Arctic Pure →</span>
-            </a>
-        </div>
+    <div class="box">
+        <img src="/images/ArcticPure.png" width="150">
+        <h3>{{ a_name }}</h3>
+        <a href="/ArcticPure">Go to Arctic Pure</a>
     </div>
 
-<link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-    <!-- Staggered Endorsement Quotes -->
-    <div class="quotes-grid">
-        <blockquote class="launch-quote quote-ultra">
-            <p>“{{ ultra.quote }}”</p>
-            <cite>-{{ ultra.author }}</cite>
-        </blockquote>
-
-        <blockquote class="launch-quote quote-arctic">
-            <p>“{{ arctic.quote }}”</p>
-            <cite>-{{ arctic.author }}</cite>
-        </blockquote>
-    </div>
-</section>
-
-<!-- Quick Comparison Strip -->
-<section class="compare-section container">
-    <div class="section-heading">
-        <span class="eyebrow">5 0 0 &nbsp; m L &nbsp; L A U N C H &nbsp; L I N E U P</span>
-        <h2>Choose Your Hydration Profile</h2>
-    </div>
-
-    <div class="flavour-summary-grid">
-        <article class="summary-card">
-            <img src="images/UltraPure.png" alt="Ultra Pure" class="mini-can-img">
-            <div class="summary-info">
-                <span class="tag-chip">160 mg Caffeine • 0g Sugar</span>
-                <h3>{{ ultra.name }}</h3>
-                <p>{{ ultra.tagline }}</p>
-                <a href="{{ url_for('UltraPure') }}" class="btn-ice">View Ultra Pure Page</a>
-            </div>
-        </article>
-
-        <article class="summary-card">
-            <img src="images/ArcticPure" alt="Arctic Pure" class="mini-can-img">
-            <div class="summary-info">
-                <span class="tag-chip">180 mg Caffeine • 0g Sugar</span>
-                <h3>{{ arctic.name }}</h3>
-                <p>{{ arctic.tagline }}</p>
-                <a href="{{ url_for('ArcticPure') }}" class="btn-ice">View Arctic Pure Page</a>
-            </div>
-        </article>
-    </div>
-</section>
-{% endblock %}
+</body>
+</html>

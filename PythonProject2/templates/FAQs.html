@@ -1,22 +1,28 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FAQs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
 
-{% block title %}FAQs — H2 Energy{% endblock %}
+    <h1>H2 Energy</h1>
+    <a href="/">Home</a> |
+    <a href="/UltraPure">Ultra Pure</a> |
+    <a href="/ArcticPure">Arctic Pure</a> |
+    <a href="/about">About Us</a> |
+    <a href="/faqs">FAQs</a>
 
-{% block content %}
-<section class="subpage container">
-    <div class="section-heading">
-        <span class="eyebrow">F R E Q U E N T L Y &nbsp; A S K E D &nbsp; Q U E S T I O N S</span>
-        <h1>Everything About H2 Energy</h1>
-        <p>Answers on ingredients, caffeine levels, and our Limited Edition launch cans.</p>
-    </div>
+    <hr>
 
-    <div class="faq-stack">
-        {% for item in faqs %}
-        <details class="faq-box" {% if loop.first %}open{% endif %}>
-            <summary>{{ item.question }}</summary>
-            <p>{{ item.answer }}</p>
-        </details>
-        {% endfor %}
-    </div>
-</section>
-{% endblock %}
+    <h2>FAQs</h2>
+
+    <!-- prints every faq from python -->
+    {% for f in faqs %}
+        <div class="box">
+            <p>{{ f }}</p>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
