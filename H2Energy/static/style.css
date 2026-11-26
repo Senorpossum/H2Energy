@@ -10,3 +10,16 @@ body {
 a {
     color: pink;
 }
+/* triggers the shake when your mouse is over a can */
+.box img:hover {
+    animation: shake 0.4s;
+}
+
+/* the steps of the shake animation */
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+    75% { transform: rotate(-6deg); }
+    100% { transform: rotate(0deg); }
+}
