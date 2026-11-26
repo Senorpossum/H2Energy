@@ -1,18 +1,90 @@
-/* makes the page dark blue */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     background-color: #0b0f19;
     color: white;
     font-family: Arial;
     text-align: center;
+    background-image: url("https://wallpaperaccess.com/full/141279.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    padding: 200px 0 0 0;
 }
 
 /* link colour */
 a {
     color: pink;
 }
-/* triggers the shake when your mouse is over a can */
-.box img:hover {
-    animation: shake 0.4s;
+
+.box {
+    display: inline-block;
+    width: 28%;
+    vertical-align: bottom;
+    margin: 10px;
+    background-color: rgba(0,0,0,0.3);
+}
+
+.box img {
+    height: 260px;
+    width: auto;
+}
+
+h1 {
+    letter-spacing; 5px;
+    font-family: Century Gothic;
+}
+
+header {
+    margin: 0 auto 3em auto;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 0;
+    background-color: rgba(0,0,0,0.3);
+    backdrop-filter: blur(8px);
+}
+
+.slogan {
+    letter-spacing: 8px;
+    padding: 3px 0;
+}
+
+nav {
+    margin: 1em auto 1em auto;
+    width: min(1000px, 100%);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2em;
+    margin: auto;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    font-family: Century Gothic;
+}
+
+nav a:hover {
+    color: lightblue;
+}
+
+h3 a {
+    color: white;
+    text-decoration: none;
+    font-family: Century Gothic;
+    letter-spacing: 2px;
 }
 
 /* the steps of the shake animation */
@@ -22,4 +94,8 @@ a {
     50% { transform: rotate(6deg); }
     75% { transform: rotate(-6deg); }
     100% { transform: rotate(0deg); }
+}
+
+.box img:hover {
+    animation: shake 0.4s;
 }
