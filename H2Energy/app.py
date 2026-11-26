@@ -12,10 +12,14 @@ arctic_name = "Arctic Pure"
 arctic_quote = "Purity, Perfected. - Elon Musk"
 arctic_price = "£2.49"
 
+# drink 3
+black_name = "Black Ice"
+black_quote = "Banging drink. - John H2"
+black_price = "£2.49"
+
 # faq list
 faqs = [
-    "Q: What makes H2 Energy different? A: It has 0g sugar, filtered water, electrolytes, and natural caffeine.",
-    "Q: Ultra Pure vs Arctic Pure? A: Ultra Pure has 160mg caffeine and tastes crisp. Arctic Pure has 180mg caffeine and tastes minty.",
+    "Q: What makes H2 Energy different? A: It has 0g sugar, filtered water, electrolytes.",
     "Q: Are they limited edition? A: Yes, both 500 mL cans are Limited Edition Batch 001.",
     "Q: Are the cans recyclable? A: Yes, they are made of aluminum."
 ]
@@ -44,6 +48,11 @@ def UltraPure():
 @app.route("/ArcticPure")
 def ArcticPure():
     return render_template("ArcticPure.html", name=arctic_name, quote=arctic_quote, price=arctic_price)
+
+# Black ice page
+@app.route("/BlackIce")
+def BlackIce():
+    return render_template("BlackIce.html", name=black_name, quote=black_quote, price=black_price)
 
 # starts the server
 if __name__ == "__main__":
