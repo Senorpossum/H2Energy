@@ -99,3 +99,8 @@ h3 a {
 .box img:hover {
     animation: shake 0.4s;
 }
+
+p {
+    font-family: Century Gothic;
+    font-weight: bold;
+}
